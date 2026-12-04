@@ -1,50 +1,42 @@
-import { useRef } from "react";
-import axios from "axios";
-// Get setMessages props from chatBody.jsx
-export default function UserInput({ setMessages }) {
-  // Reference to the input field
-  const inputRef = useRef();
-  // Handle user input submission
-  function handleFormSubmit(event) {
+import { useState } from "react";
+
+export default function UserInput({ onSend, loading }) {
+  const [value, setValue] = useState("");
+
+  function submit(event) {
     event.preventDefault();
+    const message = value.trim();
+    if (!message || loading) return;
+    setValue("");
+    onSend(message);
+  }
 
-    const userInput = inputRef.current.value.trim();
-    if (!userInput) return;
-    inputRef.current.value = "";
-    // Update messages state in ChatBody
-    setMessages((prevMessages) => [
-      ...prevMessages,
-      { sender: "user", text: userInput },
-    ]);
-    axios
-      .post("http://localhost:5000/chat", { message: userInput })
-      .then((response) => {
-        const botResponse = response.data;
-        setMessages((prevMessages) => [
-          ...prevMessages,
-          { sender: "bot", text: botResponse },
-        ]);
-      });
-
-    // setTimeout(
-    //   () =>
-    //     setMessages((prevMessages) => [
-    //       ...prevMessages,
-    //       { sender: "bot", text: "Thinking..." },
-    //     ]),
-    //   600
-    // );
+  function handleKeyDown(event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      event.currentTarget.form?.requestSubmit();
+    }
   }
 
   return (
-    <form name="" action="#" className="user-input" onSubmit={handleFormSubmit}>
-      <input
-        ref={inputRef}
-        type="text"
-        placeholder="Type your message..."
-        required
-      />
-      <button>Send</button>
-    </form>
+    <div className="composer-wrap">
+      <form className="user-input" onSubmit={submit}>
+        <label className="sr-only" htmlFor="message-input">Your question</label>
+        <textarea
+          id="message-input"
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="Ask about the Nigerian Constitution…"
+          rows={1}
+          aria-describedby="composer-hint"
+          disabled={loading}
+        />
+        <button type="submit" disabled={loading || !value.trim()} aria-label="Send message">
+          <span className="send-label">Send</span><span className="send-icon" aria-hidden="true">↑</span>
+        </button>
+      </form>
+      <p id="composer-hint" className="composer-hint">Enter to send · Shift + Enter for a new line</p>
+    </div>
   );
 }
