@@ -40,7 +40,7 @@ export default async function UploadFile(userMessage) {
   }
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     contents: content,
     config: {
       systemInstruction:
