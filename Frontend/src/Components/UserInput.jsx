@@ -27,16 +27,18 @@ export default function UserInput({ onSend, loading }) {
           value={value}
           onChange={(event) => setValue(event.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Ask about the Nigerian Constitution…"
+          placeholder="Ask about the Nigerian Constitution..."
           rows={1}
           aria-describedby="composer-hint"
           disabled={loading}
         />
         <button type="submit" disabled={loading || !value.trim()} aria-label="Send message">
-          <span className="send-label">Send</span><span className="send-icon" aria-hidden="true">↑</span>
+          <span className="send-label">Send</span>
         </button>
       </form>
-      <p id="composer-hint" className="composer-hint">Enter to send · Shift + Enter for a new line</p>
+      <p id="composer-hint" className="composer-hint">
+        Enter to send. Shift + Enter for a new line.
+      </p>
     </div>
   );
 }

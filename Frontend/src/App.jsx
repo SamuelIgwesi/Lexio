@@ -20,7 +20,10 @@ function App() {
     controller.current = new AbortController();
     setLoading(true);
     if (addUserMessage) {
-      setMessages((current) => [...current, { id: currentRequest, sender: "user", text: message }]);
+      setMessages((current) => [
+        ...current,
+        { id: `${currentRequest}-user`, sender: "user", text: message },
+      ]);
     } else {
       setMessages((current) => current.filter((item) => item.sender !== "error"));
     }
@@ -29,10 +32,16 @@ function App() {
       const response = await axios.post(API_URL, { message }, { signal: controller.current.signal });
       if (requestId.current !== currentRequest) return;
       const answer = typeof response.data === "string" ? response.data : String(response.data ?? "");
-      setMessages((current) => [...current, { id: currentRequest, sender: "bot", text: answer }]);
+      setMessages((current) => [
+        ...current,
+        { id: `${currentRequest}-assistant`, sender: "bot", text: answer },
+      ]);
     } catch (error) {
       if (requestId.current !== currentRequest || axios.isCancel(error)) return;
-      setMessages((current) => [...current, { id: `error-${currentRequest}`, sender: "error", text: message }]);
+      setMessages((current) => [
+        ...current,
+        { id: `${currentRequest}-error`, sender: "error", text: message },
+      ]);
     } finally {
       if (requestId.current === currentRequest) {
         setLoading(false);
