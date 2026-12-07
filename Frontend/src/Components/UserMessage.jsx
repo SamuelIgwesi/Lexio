@@ -1,8 +1,7 @@
-// UserMessage component to display user messages, receiving 'chat' as a prop from ChatBody
-export default function userMessage({ chat }) {
+export default function UserMessage({ chat }) {
   return (
-    <div className="user-message">
-      <p>{chat.text}</p>
-    </div>
+    <article className="message-row user-row">
+      <div className="user-bubble">{chat.text}</div>
+    </article>
   );
 }

@@ -1,13 +1,15 @@
-import logo from "../assets/logo.png";
-
-export default function ChatHeader() {
+export default function ChatHeader({ onNewChat }) {
   return (
     <header className="chat-header">
-      <img src={logo} alt="LexAI Logo" className="logo" />
-      <div>
-        <h1>LexAI Chat</h1>
-        <h5>Online</h5>
+      <div className="brand">
+        <div className="brand-copy">
+          <h1>Lexio</h1>
+          <p>Nigerian Constitution guide</p>
+        </div>
       </div>
+      <button className="new-chat-button" type="button" onClick={onNewChat} aria-label="Start a new chat">
+        New chat
+      </button>
     </header>
   );
 }
