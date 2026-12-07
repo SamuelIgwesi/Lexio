@@ -4,7 +4,7 @@ import "./App.css";
 import ChatHeader from "./Components/ChatHeader.jsx";
 import ChatBody from "./Components/ChatBody.jsx";
 
-const API_URL = "http://localhost:5000/chat";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function App() {
   const [messages, setMessages] = useState([]);
@@ -25,13 +25,22 @@ function App() {
         { id: `${currentRequest}-user`, sender: "user", text: message },
       ]);
     } else {
-      setMessages((current) => current.filter((item) => item.sender !== "error"));
+      setMessages((current) =>
+        current.filter((item) => item.sender !== "error"),
+      );
     }
 
     try {
-      const response = await axios.post(API_URL, { message }, { signal: controller.current.signal });
+      const response = await axios.post(
+        `${API_URL}/chat`,
+        { message },
+        { signal: controller.current.signal },
+      );
       if (requestId.current !== currentRequest) return;
-      const answer = typeof response.data === "string" ? response.data : String(response.data ?? "");
+      const answer =
+        typeof response.data === "string"
+          ? response.data
+          : String(response.data ?? "");
       setMessages((current) => [
         ...current,
         { id: `${currentRequest}-assistant`, sender: "bot", text: answer },
@@ -62,7 +71,8 @@ function App() {
     <main className="app-shell">
       <ChatHeader onNewChat={startNewChat} />
       <p className="disclaimer">
-        Lexio provides general information based on the Nigerian Constitution. It is not legal advice.
+        Lexio provides general information based on the Nigerian Constitution.
+        It is not legal advice.
       </p>
       <ChatBody
         messages={messages}
