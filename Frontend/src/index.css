@@ -1,93 +1,41 @@
+/* Shared colors use Nigerian flag green on a white background. */
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #203129;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --page: #fff;
+  --surface: #fff;
+  --text: #203129;
+  --muted: #5d6b63;
+  --border: #d7e1da;
+  --nigeria-green: #008751;
+  --green-dark: #006b40;
+  --green-tint: #eff7f2;
+}
+
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
 body {
-  width: 100%;
-  min-height: 100vh;
-}
-/* CHAT HEADER */
-.chat-header {
-  background-color: #f9f9f9;
-  width: 100%;
-  color: #333;
-  padding: 10px 0;
-  display: inline-flex;
-  border-bottom: #333 1px solid;
-}
-.logo {
-  width: 3em;
-  height: 3em;
-  border-radius: 100%;
-  background: rgb(226, 226, 226);
-  margin: 0 1em;
-}
-/* CHAT BODY */
-.chat-body {
-  padding: 0.5rem;
-  overflow-y: auto;
-  margin-bottom: 2.5rem;
+  overflow: hidden;
 }
 
-/* BOT MESSAGE */
-.bot-message {
-  display: flex;
-  justify-content: flex-start;
-  padding: 10px;
-  margin: 10px 0;
-  max-width: 60%;
-}
-.bot-message .bot-icon {
-  width: 4rem;
-  height: 3rem;
-}
-.bot-message p {
-  background-color: #e0e0e0;
-  border-radius: 10px 10px 10px 0;
-  padding: 10px;
-  color: #000;
-}
-
-/* USER MESSAGE */
-.user-message {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  padding: 10px;
-  left: 40%;
-  margin: 2rem 0 10px;
-  max-width: 60%;
-}
-.user-message p {
-  background-color: #4a90e2;
-  border-radius: 10px 10px 0 10px;
-  padding: 10px;
-  color: #fff;
-}
-/* USER INPUT */
-.user-input {
-  position: fixed;
-  bottom: 0.1rem;
-  width: 100%;
-  background-color: #f9f9f9;
-  padding: 10px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.user-input input {
-  width: 90%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px 0 0 5px;
-}
-.user-input button {
-  padding: 10px 20px;
-  background-color: #4a90e2;
-  color: white;
-  border: 1px solid #ccc;
-  border-radius: 0 5px 5px 0;
-  cursor: pointer;
+button,
+textarea {
+  font: inherit;
 }
