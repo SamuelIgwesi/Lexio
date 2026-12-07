@@ -4,7 +4,7 @@ import "./App.css";
 import ChatHeader from "./Components/ChatHeader.jsx";
 import ChatBody from "./Components/ChatBody.jsx";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/chat";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function App() {
   const [messages, setMessages] = useState([]);
@@ -32,7 +32,7 @@ function App() {
 
     try {
       const response = await axios.post(
-        API_URL,
+        `${API_URL}/chat`,
         { message },
         { signal: controller.current.signal },
       );
